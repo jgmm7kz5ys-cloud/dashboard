@@ -46,6 +46,7 @@
     opacity: 0; transition: opacity 1.2s ease;
   }
   #bg.loaded { opacity: 1; }
+  #bg svg { display: block; width: 100%; height: 100%; }
   #shade {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: linear-gradient(90deg, rgba(4,14,8,0.62) 0%, rgba(4,14,8,0.28) 48%, rgba(4,14,8,0.38) 100%);
@@ -191,56 +192,55 @@ var CONFIG = {
   latitude: 38.64,            // Dale City, VA (city-level, not your address)
   longitude: -77.31,
   units: 'fahrenheit',        // or 'celsius'
-  background: 'https://images.unsplash.com/photo-1493673272479-a20888bcee10?w=2048&q=80&fm=jpg&fit=crop',
-  nightDim: { start: 23, end: 6 }, // dims the screen 11pm–6am; set to null to turn off
-  motto: { text: "Do what you don't want to do, so you can do what you want to do.", author: 'Your rule' },
-  mottoDay: 1                 // shows your motto every Monday (0 = Sunday ... 6 = Saturday)
+  // One photo, or several to rotate one per day
+  // 'leaves' = the built-in leaf-shadow design. You can also list photo URLs;
+  // with more than one entry it rotates to a new one each day.
+  backgrounds: ['leaves'],
+  nightDim: { start: 23, end: 6 } // dims the screen 11pm–6am; set to null to turn off
 };
 
 /* Quote of the day — one per day, in order. Add or remove lines freely. */
 var QUOTES = [
   ['Discipline equals freedom.', 'Jocko Willink'],
-  ["Don't wish it were easier. Wish you were better.", 'Jim Rohn'],
-  ['Hard choices, easy life. Easy choices, hard life.', 'Jerzy Gregorek'],
-  ['We must all suffer one of two things: the pain of discipline or the pain of regret.', 'Jim Rohn'],
-  ['The only easy day was yesterday.', 'U.S. Navy SEALs'],
+  ['All warfare is based on deception.', 'Sun Tzu, The Art of War'],
+  ['Never outshine the master.', 'Robert Greene, The 48 Laws of Power · Law 1'],
+  ['Don\u2019t count on motivation. Count on discipline.', 'Jocko Willink'],
+  ['If you know the enemy and know yourself, you need not fear the result of a hundred battles.', 'Sun Tzu, The Art of War'],
+  ['Always say less than necessary.', 'Robert Greene, The 48 Laws of Power · Law 4'],
+  ['Good.', 'Jocko Willink'],
+  ['The impediment to action advances action. What stands in the way becomes the way.', 'Marcus Aurelius'],
+  ['Let your plans be dark and impenetrable as night, and when you move, fall like a thunderbolt.', 'Sun Tzu, The Art of War'],
+  ['Conceal your intentions.', 'Robert Greene, The 48 Laws of Power · Law 3'],
+  ['It\u2019s not what you preach, it\u2019s what you tolerate.', 'Jocko Willink'],
   ['Nobody cares. Work harder.', 'Cameron Hanes'],
-  ["Don't stop when you're tired. Stop when you're done.", 'David Goggins'],
-  ['Slow, steady progress is better than fast, daily excuses.', 'Robin Sharma'],
-  ['Amateurs sit and wait for inspiration. The rest of us just get up and go to work.', 'Stephen King'],
-  ['Success is nothing more than a few simple disciplines, practiced every day.', 'Jim Rohn'],
-  ['If it doesn’t challenge you, it doesn’t change you.', 'Fred DeVito'],
-  ['Either you run the day, or the day runs you.', 'Jim Rohn'],
-  ['Hard work beats talent when talent doesn’t work hard.', 'Tim Notke'],
-  ['Be stronger than your excuses.', 'Unknown'],
-  ['Embrace the suck.', 'Military saying'],
-  ['Do something today that your future self will thank you for.', 'Sean Patrick Flanery'],
-  ["Don't count the days. Make the days count.", 'Muhammad Ali'],
-  ['Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.', 'John C. Maxwell'],
-  ['The best way out is always through.', 'Robert Frost'],
-  ['You will never always be motivated. You have to learn to be disciplined.', 'Unknown'],
-  ['Excuses make today easy and tomorrow hard. Discipline makes today hard and tomorrow easy.', 'Unknown'],
-  ['We are what we repeatedly do. Excellence, then, is not an act, but a habit.', 'Will Durant'],
-  ['Keep hammering.', 'Cameron Hanes'],
-  ['Motivation is what gets you started. Habit is what keeps you going.', 'Jim Rohn'],
-  ["Don't be upset by the results you didn't get from the work you didn't do.", 'Unknown'],
-  ['Fall seven times, stand up eight.', 'Japanese proverb'],
-  ['A year from now you may wish you had started today.', 'Karen Lamb'],
-  ['The difference between who you are and who you want to be is what you do.', 'Unknown'],
+  ['The victorious strategist only seeks battle after the victory has been won.', 'Sun Tzu, The Art of War'],
+  ['Win through your actions, never through argument.', 'Robert Greene, The 48 Laws of Power · Law 9'],
+  ['There are no bad teams, only bad leaders.', 'Jocko Willink'],
+  ['No man is free who is not master of himself.', 'Epictetus'],
+  ['Rapidity is the essence of war.', 'Sun Tzu, The Art of War'],
+  ['Guard your reputation with your life.', 'Robert Greene, The 48 Laws of Power · Law 5'],
+  ['Get after it.', 'Jocko Willink'],
+  ['Don\u2019t stop when you\u2019re tired. Stop when you\u2019re done.', 'David Goggins'],
+  ['He will win who knows when to fight and when not to fight.', 'Sun Tzu, The Art of War'],
+  ['Plan all the way to the end.', 'Robert Greene, The 48 Laws of Power · Law 29'],
+  ['Default: aggressive.', 'Jocko Willink'],
+  ['We suffer more often in imagination than in reality.', 'Seneca'],
+  ['Supreme excellence consists in breaking the enemy\u2019s resistance without fighting.', 'Sun Tzu, The Art of War'],
+  ['Enter action with boldness.', 'Robert Greene, The 48 Laws of Power · Law 28'],
+  ['Extreme ownership.', 'Jocko Willink'],
+  ['Do nothing which is of no use.', 'Miyamoto Musashi'],
+  ['The only easy day was yesterday.', 'U.S. Navy SEALs'],
+  ['Concentrate your forces.', 'Robert Greene, The 48 Laws of Power · Law 23'],
+  ['Hard choices, easy life. Easy choices, hard life.', 'Jerzy Gregorek'],
+  ['Make your accomplishments seem effortless.', 'Robert Greene, The 48 Laws of Power · Law 30'],
+  ['Waste no more time arguing what a good man should be. Be one.', 'Marcus Aurelius'],
   ['Stay hard.', 'David Goggins'],
-  ['What you do every day matters more than what you do once in a while.', 'Gretchen Rubin'],
-  ['Whether you think you can, or you think you can’t, you’re right.', 'Henry Ford'],
-  ['Pain is temporary. Quitting lasts forever.', 'Lance Armstrong'],
-  ['Get comfortable being uncomfortable.', 'Unknown'],
-  ['You don’t have to be great to start, but you have to start to be great.', 'Zig Ziglar'],
-  ['It always seems impossible until it’s done.', 'Nelson Mandela'],
-  ['The successful warrior is the average man, with laser-like focus.', 'Bruce Lee'],
-  ['Don’t talk about it. Be about it.', 'Unknown'],
-  ['Discipline is choosing between what you want now and what you want most.', 'Unknown'],
-  ['Do the hard jobs first. The easy jobs will take care of themselves.', 'Dale Carnegie'],
-  ['Comfort is the enemy of progress.', 'Unknown'],
-  ['Suffer now and live the rest of your life as a champion.', 'Muhammad Ali'],
-  ['You can’t cheat the grind. It knows how much you’ve invested.', 'Unknown']
+  ['Assume formlessness.', 'Robert Greene, The 48 Laws of Power · Law 48'],
+  ['Don\u2019t wish it were easier. Wish you were better.', 'Jim Rohn'],
+  ['Think lightly of yourself and deeply of the world.', 'Miyamoto Musashi'],
+  ['Amateurs sit and wait for inspiration. The rest of us just get up and go to work.', 'Stephen King'],
+  ['Keep hammering.', 'Cameron Hanes'],
+  ['We must all suffer one of two things: the pain of discipline or the pain of regret.', 'Jim Rohn']
 ];
 
 /* ============================================================ */
@@ -269,23 +269,21 @@ function tick() {
   }
 
   var k = dayKey(now);
-  if (k !== lastDay) { lastDay = k; renderCalendar(now); renderQuote(now); }
+  if (k !== lastDay) { var first = !lastDay; lastDay = k; renderCalendar(now); renderQuote(now); if (!first) loadBackground(now); }
 }
 
 /* ---------- Quote of the day ---------- */
+function dayIndex(now) {
+  var start = new Date(2026, 0, 1);
+  return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+}
+function pick(list, now) { var i = dayIndex(now) % list.length; return list[(i + list.length) % list.length]; }
+
 function renderQuote(now) {
-  var q;
-  if (CONFIG.motto && now.getDay() === CONFIG.mottoDay) {
-    q = [CONFIG.motto.text, CONFIG.motto.author];
-  } else {
-    var start = new Date(2026, 0, 1);
-    var idx = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
-    idx = ((idx % QUOTES.length) + QUOTES.length) % QUOTES.length;
-    q = QUOTES[idx];
-  }
-  $('qtext').textContent = '“' + q[0] + '”';
+  var q = pick(QUOTES, now);
+  $('qtext').textContent = '\u201C' + q[0] + '\u201D';
   $('qtext').className = q[0].length > 85 ? 'long' : '';
-  $('qauthor').textContent = '— ' + q[1];
+  $('qauthor').textContent = '\u2014 ' + q[1];
 }
 
 /* ---------- US holidays (computed, no account needed) ---------- */
@@ -395,10 +393,20 @@ function loadWeather() {
 }
 
 /* ---------- Background ---------- */
-function loadBackground() {
+var DESIGNS = { leaves: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 768\" preserveAspectRatio=\"xMidYMid slice\" width=\"100%\" height=\"100%\"><defs><radialGradient id=\"l\" cx=\"22%\" cy=\"18%\" r=\"85%\"><stop offset=\"0\" stop-color=\"#6d8a5e\"/><stop offset=\".55\" stop-color=\"#34533a\"/><stop offset=\"1\" stop-color=\"#13261a\"/></radialGradient><filter id=\"s\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"7\"/></filter><filter id=\"g\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".85\" numOctaves=\"2\" stitchTiles=\"stitch\"/><feColorMatrix type=\"saturate\" values=\"0\"/></filter></defs><rect width=\"1024\" height=\"768\" fill=\"url(#l)\"/><g fill=\"#0b1a11\" opacity=\".8\" filter=\"url(#s)\"><ellipse cx=\"1077.9\" cy=\"88.8\" rx=\"101.6\" ry=\"22.4\" transform=\"rotate(73.1 1077.9 88.8)\"/><ellipse cx=\"951.2\" cy=\"-38.2\" rx=\"101.6\" ry=\"22.4\" transform=\"rotate(197.1 951.2 -38.2)\"/><ellipse cx=\"1044.7\" cy=\"117.0\" rx=\"98.2\" ry=\"21.6\" transform=\"rotate(73.3 1044.7 117.0)\"/><ellipse cx=\"922.7\" cy=\"-6.3\" rx=\"98.2\" ry=\"21.6\" transform=\"rotate(197.3 922.7 -6.3)\"/><ellipse cx=\"1010.9\" cy=\"144.8\" rx=\"94.8\" ry=\"20.9\" transform=\"rotate(73.6 1010.9 144.8)\"/><ellipse cx=\"893.8\" cy=\"25.1\" rx=\"94.8\" ry=\"20.9\" transform=\"rotate(197.6 893.8 25.1)\"/><ellipse cx=\"976.2\" cy=\"171.9\" rx=\"91.4\" ry=\"20.1\" transform=\"rotate(74.1 976.2 171.9)\"/><ellipse cx=\"864.2\" cy=\"55.6\" rx=\"91.4\" ry=\"20.1\" transform=\"rotate(198.1 864.2 55.6)\"/><ellipse cx=\"940.4\" cy=\"198.1\" rx=\"88.0\" ry=\"19.4\" transform=\"rotate(74.7 940.4 198.1)\"/><ellipse cx=\"833.9\" cy=\"84.9\" rx=\"88.0\" ry=\"19.4\" transform=\"rotate(198.7 833.9 84.9)\"/><ellipse cx=\"903.4\" cy=\"223.1\" rx=\"84.6\" ry=\"18.6\" transform=\"rotate(75.5 903.4 223.1)\"/><ellipse cx=\"802.5\" cy=\"113.0\" rx=\"84.6\" ry=\"18.6\" transform=\"rotate(199.5 802.5 113.0)\"/><ellipse cx=\"865.1\" cy=\"246.7\" rx=\"81.2\" ry=\"17.9\" transform=\"rotate(76.4 865.1 246.7)\"/><ellipse cx=\"769.9\" cy=\"139.5\" rx=\"81.2\" ry=\"17.9\" transform=\"rotate(200.4 769.9 139.5)\"/><ellipse cx=\"825.2\" cy=\"268.5\" rx=\"77.8\" ry=\"17.1\" transform=\"rotate(77.4 825.2 268.5)\"/><ellipse cx=\"735.8\" cy=\"164.1\" rx=\"77.8\" ry=\"17.1\" transform=\"rotate(201.4 735.8 164.1)\"/><ellipse cx=\"783.7\" cy=\"288.2\" rx=\"74.4\" ry=\"16.4\" transform=\"rotate(78.6 783.7 288.2)\"/><ellipse cx=\"700.3\" cy=\"186.6\" rx=\"74.4\" ry=\"16.4\" transform=\"rotate(202.6 700.3 186.6)\"/><ellipse cx=\"740.4\" cy=\"305.5\" rx=\"71.0\" ry=\"15.6\" transform=\"rotate(79.9 740.4 305.5)\"/><ellipse cx=\"663.1\" cy=\"206.8\" rx=\"71.0\" ry=\"15.6\" transform=\"rotate(203.9 663.1 206.8)\"/><ellipse cx=\"695.3\" cy=\"320.1\" rx=\"67.6\" ry=\"14.9\" transform=\"rotate(81.4 695.3 320.1)\"/><ellipse cx=\"624.1\" cy=\"224.2\" rx=\"67.6\" ry=\"14.9\" transform=\"rotate(205.4 624.1 224.2)\"/><ellipse cx=\"648.4\" cy=\"331.5\" rx=\"64.2\" ry=\"14.1\" transform=\"rotate(83.0 648.4 331.5)\"/><ellipse cx=\"583.4\" cy=\"238.6\" rx=\"64.2\" ry=\"14.1\" transform=\"rotate(207.0 583.4 238.6)\"/><ellipse cx=\"599.7\" cy=\"339.4\" rx=\"60.8\" ry=\"13.4\" transform=\"rotate(84.7 599.7 339.4)\"/><ellipse cx=\"540.7\" cy=\"249.6\" rx=\"60.8\" ry=\"13.4\" transform=\"rotate(208.7 540.7 249.6)\"/><ellipse cx=\"549.2\" cy=\"343.4\" rx=\"57.4\" ry=\"12.6\" transform=\"rotate(86.6 549.2 343.4)\"/><ellipse cx=\"496.3\" cy=\"256.8\" rx=\"57.4\" ry=\"12.6\" transform=\"rotate(210.6 496.3 256.8)\"/><ellipse cx=\"497.0\" cy=\"343.1\" rx=\"54.0\" ry=\"11.9\" transform=\"rotate(88.6 497.0 343.1)\"/><ellipse cx=\"450.2\" cy=\"259.9\" rx=\"54.0\" ry=\"11.9\" transform=\"rotate(212.6 450.2 259.9)\"/><ellipse cx=\"443.3\" cy=\"338.0\" rx=\"50.6\" ry=\"11.1\" transform=\"rotate(90.8 443.3 338.0)\"/><ellipse cx=\"402.4\" cy=\"258.5\" rx=\"50.6\" ry=\"11.1\" transform=\"rotate(214.8 402.4 258.5)\"/><path d=\"M1080,-40 Q735,90 391,281\" stroke=\"#0b1a11\" stroke-width=\"7\" fill=\"none\"/><ellipse cx=\"1037.9\" cy=\"365.6\" rx=\"92.1\" ry=\"20.3\" transform=\"rotate(102.1 1037.9 365.6)\"/><ellipse cx=\"984.7\" cy=\"218.8\" rx=\"92.1\" ry=\"20.3\" transform=\"rotate(218.1 984.7 218.8)\"/><ellipse cx=\"995.3\" cy=\"378.0\" rx=\"89.2\" ry=\"19.6\" transform=\"rotate(102.2 995.3 378.0)\"/><ellipse cx=\"944.2\" cy=\"235.6\" rx=\"89.2\" ry=\"19.6\" transform=\"rotate(218.2 944.2 235.6)\"/><ellipse cx=\"952.4\" cy=\"389.7\" rx=\"86.3\" ry=\"19.0\" transform=\"rotate(102.6 952.4 389.7)\"/><ellipse cx=\"903.6\" cy=\"251.7\" rx=\"86.3\" ry=\"19.0\" transform=\"rotate(218.6 903.6 251.7)\"/><ellipse cx=\"909.0\" cy=\"400.6\" rx=\"83.4\" ry=\"18.3\" transform=\"rotate(103.0 909.0 400.6)\"/><ellipse cx=\"862.9\" cy=\"266.9\" rx=\"83.4\" ry=\"18.3\" transform=\"rotate(219.0 862.9 266.9)\"/><ellipse cx=\"865.1\" cy=\"410.3\" rx=\"80.5\" ry=\"17.7\" transform=\"rotate(103.5 865.1 410.3)\"/><ellipse cx=\"821.9\" cy=\"280.8\" rx=\"80.5\" ry=\"17.7\" transform=\"rotate(219.5 821.9 280.8)\"/><ellipse cx=\"820.6\" cy=\"418.6\" rx=\"77.6\" ry=\"17.1\" transform=\"rotate(104.2 820.6 418.6)\"/><ellipse cx=\"780.5\" cy=\"293.3\" rx=\"77.6\" ry=\"17.1\" transform=\"rotate(220.2 780.5 293.3)\"/><ellipse cx=\"775.6\" cy=\"425.2\" rx=\"74.7\" ry=\"16.4\" transform=\"rotate(105.0 775.6 425.2)\"/><ellipse cx=\"738.7\" cy=\"304.0\" rx=\"74.7\" ry=\"16.4\" transform=\"rotate(221.0 738.7 304.0)\"/><ellipse cx=\"730.0\" cy=\"429.7\" rx=\"71.8\" ry=\"15.8\" transform=\"rotate(106.0 730.0 429.7)\"/><ellipse cx=\"696.4\" cy=\"312.7\" rx=\"71.8\" ry=\"15.8\" transform=\"rotate(222.0 696.4 312.7)\"/><ellipse cx=\"683.8\" cy=\"431.9\" rx=\"68.9\" ry=\"15.2\" transform=\"rotate(107.0 683.8 431.9)\"/><ellipse cx=\"653.6\" cy=\"319.0\" rx=\"68.9\" ry=\"15.2\" transform=\"rotate(223.0 653.6 319.0)\"/><ellipse cx=\"637.0\" cy=\"431.4\" rx=\"66.0\" ry=\"14.5\" transform=\"rotate(108.2 637.0 431.4)\"/><ellipse cx=\"610.3\" cy=\"322.8\" rx=\"66.0\" ry=\"14.5\" transform=\"rotate(224.2 610.3 322.8)\"/><ellipse cx=\"589.7\" cy=\"428.0\" rx=\"63.1\" ry=\"13.9\" transform=\"rotate(109.5 589.7 428.0)\"/><ellipse cx=\"566.6\" cy=\"323.6\" rx=\"63.1\" ry=\"13.9\" transform=\"rotate(225.5 566.6 323.6)\"/><ellipse cx=\"542.1\" cy=\"421.3\" rx=\"60.2\" ry=\"13.2\" transform=\"rotate(110.9 542.1 421.3)\"/><ellipse cx=\"522.4\" cy=\"321.2\" rx=\"60.2\" ry=\"13.2\" transform=\"rotate(226.9 522.4 321.2)\"/><ellipse cx=\"494.1\" cy=\"411.1\" rx=\"57.3\" ry=\"12.6\" transform=\"rotate(112.5 494.1 411.1)\"/><ellipse cx=\"478.0\" cy=\"315.3\" rx=\"57.3\" ry=\"12.6\" transform=\"rotate(228.5 478.0 315.3)\"/><ellipse cx=\"446.0\" cy=\"396.9\" rx=\"54.4\" ry=\"12.0\" transform=\"rotate(114.1 446.0 396.9)\"/><ellipse cx=\"433.4\" cy=\"305.6\" rx=\"54.4\" ry=\"12.0\" transform=\"rotate(230.1 433.4 305.6)\"/><ellipse cx=\"398.0\" cy=\"378.6\" rx=\"51.5\" ry=\"11.3\" transform=\"rotate(115.9 398.0 378.6)\"/><ellipse cx=\"388.8\" cy=\"291.8\" rx=\"51.5\" ry=\"11.3\" transform=\"rotate(231.9 388.8 291.8)\"/><ellipse cx=\"350.3\" cy=\"355.7\" rx=\"48.6\" ry=\"10.7\" transform=\"rotate(117.8 350.3 355.7)\"/><ellipse cx=\"344.4\" cy=\"273.6\" rx=\"48.6\" ry=\"10.7\" transform=\"rotate(233.8 344.4 273.6)\"/><ellipse cx=\"303.3\" cy=\"328.1\" rx=\"45.7\" ry=\"10.0\" transform=\"rotate(119.9 303.3 328.1)\"/><ellipse cx=\"300.5\" cy=\"250.8\" rx=\"45.7\" ry=\"10.0\" transform=\"rotate(235.9 300.5 250.8)\"/><path d=\"M1100,260 Q690,230 280,259\" stroke=\"#0b1a11\" stroke-width=\"7\" fill=\"none\"/><ellipse cx=\"-32.4\" cy=\"698.7\" rx=\"96.6\" ry=\"21.2\" transform=\"rotate(-94.9 -32.4 698.7)\"/><ellipse cx=\"63.3\" cy=\"835.9\" rx=\"96.6\" ry=\"21.2\" transform=\"rotate(25.1 63.3 835.9)\"/><ellipse cx=\"4.3\" cy=\"677.4\" rx=\"93.1\" ry=\"20.5\" transform=\"rotate(-94.7 4.3 677.4)\"/><ellipse cx=\"96.1\" cy=\"810.0\" rx=\"93.1\" ry=\"20.5\" transform=\"rotate(25.3 96.1 810.0)\"/><ellipse cx=\"41.7\" cy=\"656.6\" rx=\"89.7\" ry=\"19.7\" transform=\"rotate(-94.3 41.7 656.6)\"/><ellipse cx=\"129.2\" cy=\"784.9\" rx=\"89.7\" ry=\"19.7\" transform=\"rotate(25.7 129.2 784.9)\"/><ellipse cx=\"79.9\" cy=\"636.7\" rx=\"86.2\" ry=\"19.0\" transform=\"rotate(-93.7 79.9 636.7)\"/><ellipse cx=\"162.9\" cy=\"760.9\" rx=\"86.2\" ry=\"19.0\" transform=\"rotate(26.3 162.9 760.9)\"/><ellipse cx=\"119.0\" cy=\"618.0\" rx=\"82.8\" ry=\"18.2\" transform=\"rotate(-93.0 119.0 618.0)\"/><ellipse cx=\"197.2\" cy=\"738.3\" rx=\"82.8\" ry=\"18.2\" transform=\"rotate(27.0 197.2 738.3)\"/><ellipse cx=\"159.2\" cy=\"600.9\" rx=\"79.4\" ry=\"17.5\" transform=\"rotate(-92.2 159.2 600.9)\"/><ellipse cx=\"232.4\" cy=\"717.2\" rx=\"79.4\" ry=\"17.5\" transform=\"rotate(27.8 232.4 717.2)\"/><ellipse cx=\"200.5\" cy=\"585.6\" rx=\"75.9\" ry=\"16.7\" transform=\"rotate(-91.2 200.5 585.6)\"/><ellipse cx=\"268.6\" cy=\"698.2\" rx=\"75.9\" ry=\"16.7\" transform=\"rotate(28.8 268.6 698.2)\"/><ellipse cx=\"243.2\" cy=\"572.6\" rx=\"72.5\" ry=\"15.9\" transform=\"rotate(-90.0 243.2 572.6)\"/><ellipse cx=\"305.9\" cy=\"681.3\" rx=\"72.5\" ry=\"15.9\" transform=\"rotate(30.0 305.9 681.3)\"/><ellipse cx=\"287.1\" cy=\"562.1\" rx=\"69.1\" ry=\"15.2\" transform=\"rotate(-88.7 287.1 562.1)\"/><ellipse cx=\"344.5\" cy=\"667.1\" rx=\"69.1\" ry=\"15.2\" transform=\"rotate(31.3 344.5 667.1)\"/><ellipse cx=\"332.5\" cy=\"554.7\" rx=\"65.6\" ry=\"14.4\" transform=\"rotate(-87.2 332.5 554.7)\"/><ellipse cx=\"384.4\" cy=\"655.8\" rx=\"65.6\" ry=\"14.4\" transform=\"rotate(32.8 384.4 655.8)\"/><ellipse cx=\"379.1\" cy=\"550.7\" rx=\"62.2\" ry=\"13.7\" transform=\"rotate(-85.5 379.1 550.7)\"/><ellipse cx=\"425.6\" cy=\"647.9\" rx=\"62.2\" ry=\"13.7\" transform=\"rotate(34.5 425.6 647.9)\"/><ellipse cx=\"427.1\" cy=\"550.4\" rx=\"58.7\" ry=\"12.9\" transform=\"rotate(-83.7 427.1 550.4)\"/><ellipse cx=\"468.0\" cy=\"643.6\" rx=\"58.7\" ry=\"12.9\" transform=\"rotate(36.3 468.0 643.6)\"/><ellipse cx=\"476.1\" cy=\"554.4\" rx=\"55.3\" ry=\"12.2\" transform=\"rotate(-81.8 476.1 554.4)\"/><ellipse cx=\"511.7\" cy=\"643.4\" rx=\"55.3\" ry=\"12.2\" transform=\"rotate(38.2 511.7 643.4)\"/><ellipse cx=\"526.2\" cy=\"563.0\" rx=\"51.9\" ry=\"11.4\" transform=\"rotate(-79.6 526.2 563.0)\"/><ellipse cx=\"556.4\" cy=\"647.7\" rx=\"51.9\" ry=\"11.4\" transform=\"rotate(40.4 556.4 647.7)\"/><ellipse cx=\"576.9\" cy=\"576.8\" rx=\"48.4\" ry=\"10.7\" transform=\"rotate(-77.4 576.9 576.8)\"/><ellipse cx=\"601.9\" cy=\"656.8\" rx=\"48.4\" ry=\"10.7\" transform=\"rotate(42.6 601.9 656.8)\"/><path d=\"M-60,820 Q278,700 616,639\" stroke=\"#0b1a11\" stroke-width=\"7\" fill=\"none\"/></g><rect width=\"1024\" height=\"768\" filter=\"url(#g)\" opacity=\".09\"/></svg>" };
+
+function loadBackground(now) {
+  var choice = pick(CONFIG.backgrounds, now || new Date());
+  var bg = $('bg');
+  if (DESIGNS[choice]) {
+    bg.style.backgroundImage = '';
+    bg.innerHTML = DESIGNS[choice];
+    bg.className = 'loaded';
+    return;
+  }
   var img = new Image();
-  img.onload = function () { var bg = $('bg'); bg.style.backgroundImage = 'url("' + CONFIG.background + '")'; bg.className = 'loaded'; };
-  img.src = CONFIG.background;
+  img.onload = function () { bg.innerHTML = ''; bg.style.backgroundImage = 'url("' + choice + '")'; bg.className = 'loaded'; };
+  img.src = choice;
 }
 
 /* ---------- Start ---------- */
