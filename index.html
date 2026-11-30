@@ -192,10 +192,15 @@ var CONFIG = {
   latitude: 38.64,            // Dale City, VA (city-level, not your address)
   longitude: -77.31,
   units: 'fahrenheit',        // or 'celsius'
-  // One photo, or several to rotate one per day
-  // 'leaves' = the built-in leaf-shadow design. You can also list photo URLs;
-  // with more than one entry it rotates to a new one each day.
-  backgrounds: ['leaves'],
+  // Rotates to the next background each day. 'leaves' = the built-in
+  // leaf-shadow design; the rest are photo URLs. Add or remove freely.
+  backgrounds: [
+    'https://images.unsplash.com/photo-1533563906091-fdfdffc3e3c4?w=2048&q=80&fm=jpg&fit=crop', // ferns on black
+    'https://images.unsplash.com/photo-1464457312035-3d7d0e0c058e?w=2048&q=80&fm=jpg&fit=crop', // misty pine mountain
+    'https://images.unsplash.com/photo-1778331473048-5019a461a763?w=2048&q=80&fm=jpg&fit=crop', // plant cafe, warm lights
+    'leaves',                                                                                      // leaf shadows
+    'https://images.unsplash.com/photo-1654179279371-c69baf3a725c?w=2048&q=80&fm=jpg&fit=crop'  // trailing pothos
+  ],
   nightDim: { start: 23, end: 6 } // dims the screen 11pm–6am; set to null to turn off
 };
 
