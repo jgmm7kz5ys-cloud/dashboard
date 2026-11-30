@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily">
+<meta name="theme-color" content="#08140c">
+<title>Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Sizing: everything is in rem. 1rem = 16px on a 1024x768
+     screen and scales with whatever screen it's shown on.
+     ============================================================ */
+  :root {
+    --text: #f4f7f2;
+    --text-soft: rgba(244, 247, 242, 0.72);
+    --text-faint: rgba(244, 247, 242, 0.38);
+    --accent: #b9e3b0;
+    --accent-ink: #0c2414;
+    --glass: rgba(10, 28, 16, 0.46);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+    --line: rgba(255, 255, 255, 0.08);
+  }
+  html { font-size: min(1.5625vw, 2.0833vh); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #08140c; }
+  body {
+    font-family: 'Outfit', -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: none;
+  }
+
+  /* ---------- Background ---------- */
+  #bg {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: #08140c center / cover no-repeat;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  #bg.loaded { opacity: 1; }
+  #shade {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(4,14,8,0.62) 0%, rgba(4,14,8,0.28) 48%, rgba(4,14,8,0.38) 100%);
+  }
+  #night {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: #000; opacity: 0; pointer-events: none;
+    transition: opacity 2s ease; z-index: 50;
+  }
+  #night.on { opacity: 0.6; }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-edge);
+  }
+  .label {
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* ---------- Left column ---------- */
+  #left {
+    position: fixed; left: 2.75rem; top: 2.25rem; bottom: 2.5rem; width: 25rem;
+    display: -webkit-box; display: flex; -webkit-box-orient: vertical; flex-direction: column;
+  }
+  #time {
+    font-size: 7.75rem; font-weight: 200; line-height: 1; letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  #ampm {
+    font-size: 1.5rem; font-weight: 300; letter-spacing: 0.08em;
+    color: var(--text-soft); margin-left: 0.6rem; vertical-align: top;
+    position: relative; top: 1.2rem;
+  }
+  #date { font-size: 1.5rem; font-weight: 300; color: var(--text-soft); margin-top: 0.9rem; letter-spacing: 0.02em; }
+
+  #weather { margin-top: 2.25rem; }
+  #now { display: flex; align-items: center; }
+  #temp { font-size: 3.25rem; font-weight: 300; line-height: 1; }
+  #temp sup { font-size: 1.6rem; position: relative; top: -0.15rem; margin-left: 0.1rem; }
+  #icon { width: 2.6rem; height: 2.6rem; margin-left: 1rem; }
+  #icon svg { width: 100%; height: 100%; }
+  #cond { margin-left: 0.9rem; line-height: 1.25; }
+  #cond .c1 { font-size: 1.05rem; font-weight: 400; }
+  #cond .c2 { font-size: 0.875rem; font-weight: 300; color: var(--text-soft); }
+
+  #sun { display: flex; margin-top: 1.25rem; }
+  .sunitem { display: flex; align-items: center; margin-right: 1.75rem; }
+  .sunitem svg { width: 1.6rem; height: 1.6rem; margin-right: 0.55rem; }
+  .sunitem .k { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.16em; color: var(--text-faint); text-transform: uppercase; }
+  .sunitem .v { font-size: 1.05rem; font-weight: 300; }
+
+  #spacer { -webkit-box-flex: 1; flex: 1; }
+
+  #quote { border-radius: 1.4rem; padding: 1.35rem 1.5rem 1.3rem; }
+  #quote .label { margin-bottom: 0.7rem; }
+  #qtext { font-size: 1.2rem; font-weight: 300; line-height: 1.45; }
+  #qtext.long { font-size: 1.05rem; }
+  #qauthor { font-size: 0.8125rem; font-weight: 400; color: var(--text-soft); margin-top: 0.65rem; letter-spacing: 0.04em; }
+
+  /* ---------- Calendar card ---------- */
+  #cal {
+    position: fixed; left: 30.25rem; right: 2.5rem; top: 2.5rem; bottom: 2.5rem;
+    border-radius: 1.65rem; padding: 1.5rem 1.4rem 1.1rem;
+    display: flex; flex-direction: column;
+  }
+  #calhead { display: flex; align-items: baseline; justify-content: space-between; padding: 0 0.4rem 1rem; }
+  #month { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.01em; }
+  #month b { font-weight: 300; color: var(--text-faint); margin-left: 0.4rem; }
+  #grid { -webkit-box-flex: 1; flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dow {
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-faint); padding: 0 0 0.7rem 0.5rem;
+  }
+  .dow.today { color: var(--accent); }
+  .day { border-top: 1px solid var(--line); padding: 0.4rem 0.25rem 0; overflow: hidden; min-width: 0; }
+  .num {
+    display: inline-block; font-size: 1rem; font-weight: 300;
+    padding: 0.2rem 0.5rem; border-radius: 999px; line-height: 1.2;
+  }
+  .day.weekend .num { color: var(--text-soft); }
+  .day.other .num { color: var(--text-faint); }
+  .day.today .num { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  .hol {
+    display: block; margin-top: 0.3rem; font-size: 0.625rem; font-weight: 400; line-height: 1.3;
+    color: var(--text-soft); background: rgba(185, 227, 176, 0.12);
+    border-left: 2px solid var(--accent); border-radius: 0.25rem; padding: 0.15rem 0.3rem;
+    overflow: hidden; word-break: normal; overflow-wrap: normal;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  }
+  .day.other .hol { opacity: 0.45; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="shade"></div>
+
+<div id="left">
+  <div id="time"><span id="hm">--:--</span><span id="ampm"></span></div>
+  <div id="date">&nbsp;</div>
+
+  <div id="weather">
+    <div id="now">
+      <div id="temp">--<sup>°</sup></div>
+      <div id="icon"></div>
+      <div id="cond"><div class="c1">&nbsp;</div><div class="c2">&nbsp;</div></div>
+    </div>
+    <div id="sun">
+      <div class="sunitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b9e3b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M9.5 5.5 12 3l2.5 2.5M4.2 13.2l1.4 1.4M19.8 13.2l-1.4 1.4M2 19h20M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>
+        <div><div class="k">Sunrise</div><div class="v" id="sunrise">--</div></div>
+      </div>
+      <div class="sunitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b9e3b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V3M9.5 5.5 12 8l2.5-2.5M4.2 13.2l1.4 1.4M19.8 13.2l-1.4 1.4M2 19h20M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>
+        <div><div class="k">Sunset</div><div class="v" id="sunset">--</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="spacer"></div>
+
+  <div id="quote" class="glass">
+    <div class="label">Today&rsquo;s standard</div>
+    <div id="qtext">&nbsp;</div>
+    <div id="qauthor"></div>
+  </div>
+</div>
+
+<div id="cal" class="glass">
+  <div id="calhead"><div id="month">&nbsp;</div></div>
+  <div id="grid"></div>
+</div>
+
+<div id="night"></div>
+
+<script>
+/* ============================================================
+   SETTINGS — change these if you move or want a new look
+   ============================================================ */
+var CONFIG = {
+  latitude: 38.64,            // Dale City, VA (city-level, not your address)
+  longitude: -77.31,
+  units: 'fahrenheit',        // or 'celsius'
+  background: 'https://images.unsplash.com/photo-1493673272479-a20888bcee10?w=2048&q=80&fm=jpg&fit=crop',
+  nightDim: { start: 23, end: 6 }, // dims the screen 11pm–6am; set to null to turn off
+  motto: { text: "Do what you don't want to do, so you can do what you want to do.", author: 'Your rule' },
+  mottoDay: 1                 // shows your motto every Monday (0 = Sunday ... 6 = Saturday)
+};
+
+/* Quote of the day — one per day, in order. Add or remove lines freely. */
+var QUOTES = [
+  ['Discipline equals freedom.', 'Jocko Willink'],
+  ["Don't wish it were easier. Wish you were better.", 'Jim Rohn'],
+  ['Hard choices, easy life. Easy choices, hard life.', 'Jerzy Gregorek'],
+  ['We must all suffer one of two things: the pain of discipline or the pain of regret.', 'Jim Rohn'],
+  ['The only easy day was yesterday.', 'U.S. Navy SEALs'],
+  ['Nobody cares. Work harder.', 'Cameron Hanes'],
+  ["Don't stop when you're tired. Stop when you're done.", 'David Goggins'],
+  ['Slow, steady progress is better than fast, daily excuses.', 'Robin Sharma'],
+  ['Amateurs sit and wait for inspiration. The rest of us just get up and go to work.', 'Stephen King'],
+  ['Success is nothing more than a few simple disciplines, practiced every day.', 'Jim Rohn'],
+  ['If it doesn’t challenge you, it doesn’t change you.', 'Fred DeVito'],
+  ['Either you run the day, or the day runs you.', 'Jim Rohn'],
+  ['Hard work beats talent when talent doesn’t work hard.', 'Tim Notke'],
+  ['Be stronger than your excuses.', 'Unknown'],
+  ['Embrace the suck.', 'Military saying'],
+  ['Do something today that your future self will thank you for.', 'Sean Patrick Flanery'],
+  ["Don't count the days. Make the days count.", 'Muhammad Ali'],
+  ['Small disciplines repeated with consistency every day lead to great achievements gained slowly over time.', 'John C. Maxwell'],
+  ['The best way out is always through.', 'Robert Frost'],
+  ['You will never always be motivated. You have to learn to be disciplined.', 'Unknown'],
+  ['Excuses make today easy and tomorrow hard. Discipline makes today hard and tomorrow easy.', 'Unknown'],
+  ['We are what we repeatedly do. Excellence, then, is not an act, but a habit.', 'Will Durant'],
+  ['Keep hammering.', 'Cameron Hanes'],
+  ['Motivation is what gets you started. Habit is what keeps you going.', 'Jim Rohn'],
+  ["Don't be upset by the results you didn't get from the work you didn't do.", 'Unknown'],
+  ['Fall seven times, stand up eight.', 'Japanese proverb'],
+  ['A year from now you may wish you had started today.', 'Karen Lamb'],
+  ['The difference between who you are and who you want to be is what you do.', 'Unknown'],
+  ['Stay hard.', 'David Goggins'],
+  ['What you do every day matters more than what you do once in a while.', 'Gretchen Rubin'],
+  ['Whether you think you can, or you think you can’t, you’re right.', 'Henry Ford'],
+  ['Pain is temporary. Quitting lasts forever.', 'Lance Armstrong'],
+  ['Get comfortable being uncomfortable.', 'Unknown'],
+  ['You don’t have to be great to start, but you have to start to be great.', 'Zig Ziglar'],
+  ['It always seems impossible until it’s done.', 'Nelson Mandela'],
+  ['The successful warrior is the average man, with laser-like focus.', 'Bruce Lee'],
+  ['Don’t talk about it. Be about it.', 'Unknown'],
+  ['Discipline is choosing between what you want now and what you want most.', 'Unknown'],
+  ['Do the hard jobs first. The easy jobs will take care of themselves.', 'Dale Carnegie'],
+  ['Comfort is the enemy of progress.', 'Unknown'],
+  ['Suffer now and live the rest of your life as a champion.', 'Muhammad Ali'],
+  ['You can’t cheat the grind. It knows how much you’ve invested.', 'Unknown']
+];
+
+/* ============================================================ */
+var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function $(id) { return document.getElementById(id); }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function fmt12(h, m) { var ap = h >= 12 ? 'PM' : 'AM'; var hh = h % 12 || 12; return { t: hh + ':' + pad(m), ap: ap }; }
+function dayKey(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+
+/* ---------- Clock ---------- */
+var lastDay = '';
+function tick() {
+  var now = new Date();
+  var f = fmt12(now.getHours(), now.getMinutes());
+  $('hm').textContent = f.t;
+  $('ampm').textContent = f.ap;
+  $('date').textContent = DAYS[now.getDay()] + ', ' + MONTHS[now.getMonth()] + ' ' + now.getDate();
+
+  if (CONFIG.nightDim) {
+    var h = now.getHours(), s = CONFIG.nightDim.start, e = CONFIG.nightDim.end;
+    var dim = s > e ? (h >= s || h < e) : (h >= s && h < e);
+    $('night').className = dim ? 'on' : '';
+  }
+
+  var k = dayKey(now);
+  if (k !== lastDay) { lastDay = k; renderCalendar(now); renderQuote(now); }
+}
+
+/* ---------- Quote of the day ---------- */
+function renderQuote(now) {
+  var q;
+  if (CONFIG.motto && now.getDay() === CONFIG.mottoDay) {
+    q = [CONFIG.motto.text, CONFIG.motto.author];
+  } else {
+    var start = new Date(2026, 0, 1);
+    var idx = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+    idx = ((idx % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    q = QUOTES[idx];
+  }
+  $('qtext').textContent = '“' + q[0] + '”';
+  $('qtext').className = q[0].length > 85 ? 'long' : '';
+  $('qauthor').textContent = '— ' + q[1];
+}
+
+/* ---------- US holidays (computed, no account needed) ---------- */
+function nthWeekday(y, m, wd, n) { var d = new Date(y, m, 1); var off = (wd - d.getDay() + 7) % 7; return new Date(y, m, 1 + off + (n - 1) * 7); }
+function lastWeekday(y, m, wd) { var d = new Date(y, m + 1, 0); var off = (d.getDay() - wd + 7) % 7; return new Date(y, m, d.getDate() - off); }
+function holidays(y) {
+  var list = [
+    [new Date(y, 0, 1), 'New Year'],
+    [nthWeekday(y, 0, 1, 3), 'MLK Day'],
+    [new Date(y, 1, 14), "Valentine's Day"],
+    [nthWeekday(y, 1, 1, 3), "Presidents' Day"],
+    [lastWeekday(y, 4, 1), 'Memorial Day'],
+    [new Date(y, 5, 19), 'Juneteenth'],
+    [new Date(y, 6, 4), 'Independence Day'],
+    [nthWeekday(y, 8, 1, 1), 'Labor Day'],
+    [nthWeekday(y, 9, 1, 2), 'Columbus Day'],
+    [new Date(y, 9, 31), 'Halloween'],
+    [new Date(y, 10, 11), 'Veterans Day'],
+    [nthWeekday(y, 10, 4, 4), 'Thanksgiving'],
+    [new Date(y, 11, 24), 'Christmas Eve'],
+    [new Date(y, 11, 25), 'Christmas'],
+    [new Date(y, 11, 31), 'NYE']
+  ];
+  var map = {};
+  for (var i = 0; i < list.length; i++) map[dayKey(list[i][0])] = list[i][1];
+  return map;
+}
+
+/* ---------- Month calendar ---------- */
+function renderCalendar(now) {
+  var y = now.getFullYear(), m = now.getMonth();
+  $('month').innerHTML = MONTHS[m] + '<b>' + y + '</b>';
+  var first = new Date(y, m, 1);
+  var offset = first.getDay();
+  var daysIn = new Date(y, m + 1, 0).getDate();
+  var rows = Math.ceil((offset + daysIn) / 7);
+  var grid = $('grid');
+  grid.style.gridTemplateRows = 'auto repeat(' + rows + ', 1fr)';
+  var hol = holidays(y);
+  if (m === 0) { var p = holidays(y - 1); for (var a in p) hol[a] = p[a]; }
+  if (m === 11) { var n2 = holidays(y + 1); for (var b in n2) hol[b] = n2[b]; }
+
+  var html = '';
+  for (var i = 0; i < 7; i++) html += '<div class="dow' + (i === now.getDay() ? ' today' : '') + '">' + DOW[i] + '</div>';
+  var todayKey = dayKey(now);
+  for (var c = 0; c < rows * 7; c++) {
+    var d = new Date(y, m, 1 - offset + c);
+    var cls = 'day';
+    if (d.getMonth() !== m) cls += ' other';
+    if (d.getDay() === 0 || d.getDay() === 6) cls += ' weekend';
+    var k = dayKey(d);
+    if (k === todayKey) cls += ' today';
+    html += '<div class="' + cls + '"><span class="num">' + d.getDate() + '</span>' +
+      (hol[k] ? '<span class="hol">' + hol[k] + '</span>' : '') + '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+/* ---------- Weather (Open-Meteo: free, no key) ---------- */
+var ICONS = {
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  partly: '<path d="M8.5 6.2V4.5M3.8 8.2l1.2 1.2M13.2 8.2l-1.2 1.2M2.5 12.8h1.7"/><path d="M6.2 13.2a3.3 3.3 0 0 1 6-2.4"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8.5 20z"/>',
+  cloud: '<path d="M7 19h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.8A3.2 3.2 0 0 0 7 19z"/>',
+  fog: '<path d="M4 9h16M3 13h18M5 17h14"/>',
+  rain: '<path d="M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.8A3.2 3.2 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+  snow: '<path d="M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.8A3.2 3.2 0 0 0 7 15z"/><path d="M8 19h.01M12 18.5h.01M16 19h.01M10 21.5h.01M14 21.5h.01"/>',
+  storm: '<path d="M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.8A3.2 3.2 0 0 0 7 15z"/><path d="M12.5 14.5 10.5 18h3l-2 3.5"/>'
+};
+function describe(code, isDay) {
+  if (code === 0) return [isDay ? 'Clear' : 'Clear night', isDay ? 'sun' : 'moon'];
+  if (code === 1) return ['Mostly clear', isDay ? 'sun' : 'moon'];
+  if (code === 2) return ['Partly cloudy', isDay ? 'partly' : 'cloud'];
+  if (code === 3) return ['Overcast', 'cloud'];
+  if (code === 45 || code === 48) return ['Fog', 'fog'];
+  if (code >= 51 && code <= 57) return ['Drizzle', 'rain'];
+  if (code >= 61 && code <= 67) return ['Rain', 'rain'];
+  if (code >= 71 && code <= 77) return ['Snow', 'snow'];
+  if (code >= 80 && code <= 82) return ['Showers', 'rain'];
+  if (code === 85 || code === 86) return ['Snow showers', 'snow'];
+  if (code >= 95) return ['Thunderstorms', 'storm'];
+  return ['', 'cloud'];
+}
+function clockFromIso(s) { var p = s.split('T')[1].split(':'); var f = fmt12(+p[0], +p[1]); return f.t + ' ' + f.ap; }
+
+function loadWeather() {
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CONFIG.latitude + '&longitude=' + CONFIG.longitude +
+    '&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min' +
+    '&temperature_unit=' + CONFIG.units + '&timezone=auto&forecast_days=1';
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url);
+  xhr.timeout = 15000;
+  xhr.onload = function () {
+    try {
+      var d = JSON.parse(xhr.responseText);
+      var cur = d.current, day = d.daily;
+      var desc = describe(cur.weather_code, cur.is_day === 1);
+      $('temp').innerHTML = Math.round(cur.temperature_2m) + '<sup>°</sup>';
+      $('icon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#b9e3b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[desc[1]] + '</svg>';
+      $('cond').innerHTML = '<div class="c1">' + desc[0] + '</div><div class="c2">H ' + Math.round(day.temperature_2m_max[0]) + '°  ·  L ' + Math.round(day.temperature_2m_min[0]) + '°</div>';
+      $('sunrise').textContent = clockFromIso(day.sunrise[0]);
+      $('sunset').textContent = clockFromIso(day.sunset[0]);
+    } catch (e) { setTimeout(loadWeather, 60000); }
+  };
+  xhr.onerror = xhr.ontimeout = function () { setTimeout(loadWeather, 60000); };
+  xhr.send();
+}
+
+/* ---------- Background ---------- */
+function loadBackground() {
+  var img = new Image();
+  img.onload = function () { var bg = $('bg'); bg.style.backgroundImage = 'url("' + CONFIG.background + '")'; bg.className = 'loaded'; };
+  img.src = CONFIG.background;
+}
+
+/* ---------- Start ---------- */
+loadBackground();
+tick();
+setInterval(tick, 1000);
+loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000);
+// Full refresh every 6 hours to pick up any edits and recover from hiccups
+setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000);
+</script>
+</body>
+</html>
