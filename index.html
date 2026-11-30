@@ -56,7 +56,8 @@
     background: #000; opacity: 0; pointer-events: none;
     transition: opacity 2s ease; z-index: 50;
   }
-  #night.on { opacity: 0.6; }
+  #night.on { opacity: 1; }
+  #night.on.peek { opacity: 0; transition: opacity 0.6s ease; }
 
   .glass {
     background: var(--glass);
@@ -201,7 +202,7 @@ var CONFIG = {
     'leaves',                                                                                      // leaf shadows
     'https://images.unsplash.com/photo-1654179279371-c69baf3a725c?w=2048&q=80&fm=jpg&fit=crop'  // trailing pothos
   ],
-  nightDim: { start: 23, end: 6 } // dims the screen 11pm–6am; set to null to turn off
+  nightDim: { start: 23, end: 6 } // screen goes fully black 11pm–6am (tap to peek for 10s); set to null to turn off
 };
 
 /* Quote of the day — one per day, in order. Add or remove lines freely. */
@@ -260,6 +261,16 @@ function dayKey(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d
 
 /* ---------- Clock ---------- */
 var lastDay = '';
+var peeking = false, peekTimer = null;
+function peek() {
+  if ($('night').className.indexOf('on') === -1) return;
+  peeking = true; tick();
+  clearTimeout(peekTimer);
+  peekTimer = setTimeout(function () { peeking = false; tick(); }, 10000);
+}
+document.addEventListener('touchstart', peek, { passive: true });
+document.addEventListener('click', peek);
+
 function tick() {
   var now = new Date();
   var f = fmt12(now.getHours(), now.getMinutes());
@@ -270,7 +281,7 @@ function tick() {
   if (CONFIG.nightDim) {
     var h = now.getHours(), s = CONFIG.nightDim.start, e = CONFIG.nightDim.end;
     var dim = s > e ? (h >= s || h < e) : (h >= s && h < e);
-    $('night').className = dim ? 'on' : '';
+    var n = $('night'); n.className = dim ? ('on' + (peeking ? ' peek' : '')) : '';
   }
 
   var k = dayKey(now);
