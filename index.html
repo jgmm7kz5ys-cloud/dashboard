@@ -117,7 +117,7 @@
     display: flex; flex-direction: column;
   }
   #calhead { display: flex; align-items: baseline; justify-content: space-between; padding: 0 0.4rem 1rem; }
-  #month { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.01em; }
+  #month { font-size: 1.45rem; font-weight: 300; letter-spacing: 0.01em; white-space: nowrap; }
   #month b { font-weight: 300; color: var(--text-faint); margin-left: 0.4rem; }
   #grid { -webkit-box-flex: 1; flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); }
   .dow {
@@ -141,6 +141,79 @@
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   }
   .day.other .hol { opacity: 0.45; }
+
+  /* ---------- Tabs: Calendar / Notes / Board ---------- */
+  #calhead { align-items: center; }
+  .tabs { display: flex; background: rgba(255, 255, 255, 0.06); border-radius: 999px; padding: 0.2rem; }
+  .tab {
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-faint); padding: 0.45rem 0.7rem; border-radius: 999px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: var(--accent-ink); }
+  .hidden { display: none !important; }
+
+  /* ---------- Notes ---------- */
+  #notes { -webkit-box-flex: 1; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #noteadd { display: flex; margin: 0 0.4rem 0.8rem; }
+  #noteinput {
+    flex: 1; min-width: 0; font: inherit; font-size: 1rem; font-weight: 300; color: var(--text);
+    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--glass-edge); border-radius: 0.9rem;
+    padding: 0.7rem 0.9rem; outline: none; -webkit-appearance: none;
+  }
+  #noteinput::placeholder { color: var(--text-faint); }
+  #noteaddbtn {
+    font: inherit; font-size: 1.4rem; font-weight: 300; line-height: 1; margin-left: 0.6rem; width: 2.9rem;
+    border: 0; border-radius: 0.9rem; background: var(--accent); color: var(--accent-ink); cursor: pointer;
+  }
+  #notelist { list-style: none; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; padding: 0 0.4rem; }
+  #notelist li {
+    display: flex; align-items: center; padding: 0.7rem 0.2rem; border-top: 1px solid var(--line);
+    font-size: 1.05rem; font-weight: 300; cursor: pointer;
+  }
+  #notelist .chk {
+    flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid var(--accent);
+    margin-right: 0.85rem; position: relative;
+  }
+  #notelist li.done .chk { background: var(--accent); }
+  #notelist li.done .chk::after {
+    content: ''; position: absolute; left: 0.33rem; top: 0.13rem; width: 0.3rem; height: 0.6rem;
+    border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  #notelist .txt { flex: 1; min-width: 0; word-wrap: break-word; }
+  #notelist li.done .txt { color: var(--text-faint); text-decoration: line-through; }
+  #notelist .del {
+    flex: none; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--text-faint);
+    background: none; border: 0; padding: 0 0.3rem 0 0.8rem; cursor: pointer;
+  }
+  #notefoot { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.6rem 0; font-size: 0.75rem; color: var(--text-faint); }
+  #clearDone { font: inherit; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; cursor: pointer; }
+  #noteempty { color: var(--text-faint); font-size: 0.95rem; font-weight: 300; padding: 1.2rem 0.6rem; }
+
+  /* ---------- Board ---------- */
+  #board { -webkit-box-flex: 1; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #canvaswrap {
+    flex: 1; min-height: 0; position: relative; border-radius: 1rem; overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.03);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.2px);
+    background-size: 1.4rem 1.4rem;
+  }
+  #canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; }
+  #tools { display: flex; align-items: center; padding: 0.75rem 0.3rem 0; }
+  .swatch {
+    width: 1.75rem; height: 1.75rem; border-radius: 50%; margin-right: 0.65rem; cursor: pointer;
+    border: 2px solid transparent; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  }
+  .swatch.active { border-color: var(--text); }
+  .toolbtn {
+    font: inherit; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-soft); background: rgba(255, 255, 255, 0.07); border: 1px solid var(--glass-edge);
+    border-radius: 999px; padding: 0.45rem 0.85rem; margin-left: 0.4rem; cursor: pointer;
+  }
+  .toolbtn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #toolspacer { flex: 1; }
+  #clearBoard.armed { background: #a8674a; color: #fff; border-color: #a8674a; }
+  #night.on { pointer-events: auto; }
+  #night.on.peek { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -179,8 +252,33 @@
 </div>
 
 <div id="cal" class="glass">
-  <div id="calhead"><div id="month">&nbsp;</div></div>
+  <div id="calhead">
+    <div id="month">&nbsp;</div>
+    <div class="tabs">
+      <div class="tab active" data-tab="cal">Calendar</div>
+      <div class="tab" data-tab="notes">Notes</div>
+      <div class="tab" data-tab="board">Board</div>
+    </div>
+  </div>
   <div id="grid"></div>
+  <div id="notes" class="hidden">
+    <div id="noteadd"><input id="noteinput" type="text" maxlength="140" placeholder="Add a note&hellip;" enterkeyhint="done" autocomplete="off"><button id="noteaddbtn" aria-label="Add">+</button></div>
+    <ul id="notelist"></ul>
+    <div id="noteempty">Nothing here yet. Type above and tap +.</div>
+    <div id="notefoot"><span id="notecount"></span><button id="clearDone">Clear done</button></div>
+  </div>
+  <div id="board" class="hidden">
+    <div id="canvaswrap"><canvas id="canvas"></canvas></div>
+    <div id="tools">
+      <div class="swatch active" data-color="#f4f7f2" style="background:#f4f7f2"></div>
+      <div class="swatch" data-color="#b9e3b0" style="background:#b9e3b0"></div>
+      <div class="swatch" data-color="#e0a37c" style="background:#e0a37c"></div>
+      <div class="swatch" data-color="#e6c76a" style="background:#e6c76a"></div>
+      <div id="toolspacer"></div>
+      <button class="toolbtn" id="eraser">Eraser</button>
+      <button class="toolbtn" id="clearBoard">Clear</button>
+    </div>
+  </div>
 </div>
 
 <div id="night"></div>
@@ -331,7 +429,7 @@ function holidays(y) {
 /* ---------- Month calendar ---------- */
 function renderCalendar(now) {
   var y = now.getFullYear(), m = now.getMonth();
-  $('month').innerHTML = MONTHS[m] + '<b>' + y + '</b>';
+  if (currentTab === 'cal') $('month').innerHTML = MONTHS[m] + '<b>' + y + '</b>';
   var first = new Date(y, m, 1);
   var offset = first.getDay();
   var daysIn = new Date(y, m + 1, 0).getDate();
@@ -425,10 +523,122 @@ function loadBackground(now) {
   img.src = choice;
 }
 
+/* ---------- Saved data (lives on this iPad only) ---------- */
+function load(key, fallback) { try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+/* ---------- Tabs ---------- */
+var currentTab = 'cal';
+function showTab(name) {
+  currentTab = name;
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].className = 'tab' + (tabs[i].getAttribute('data-tab') === name ? ' active' : '');
+  $('grid').className = name === 'cal' ? '' : 'hidden';
+  $('notes').className = name === 'notes' ? '' : 'hidden';
+  $('board').className = name === 'board' ? '' : 'hidden';
+  if (name === 'cal') renderCalendar(new Date());
+  if (name === 'notes') { $('month').innerHTML = 'Notes'; renderNotes(); }
+  if (name === 'board') { $('month').innerHTML = 'Board'; sizeCanvas(); }
+  save('dash.tab', name);
+}
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener('click', function () { showTab(this.getAttribute('data-tab')); });
+})();
+
+/* ---------- Notes ---------- */
+var notes = load('dash.notes', []);
+function renderNotes() {
+  var list = $('notelist'), html = '', open = 0;
+  for (var i = 0; i < notes.length; i++) {
+    if (!notes[i].done) open++;
+    html += '<li data-i="' + i + '" class="' + (notes[i].done ? 'done' : '') + '"><span class="chk"></span><span class="txt"></span><button class="del" aria-label="Delete">&times;</button></li>';
+  }
+  list.innerHTML = html;
+  var txts = list.querySelectorAll('.txt');
+  for (var j = 0; j < txts.length; j++) txts[j].textContent = notes[j].text;
+  $('noteempty').className = notes.length ? 'hidden' : '';
+  $('notecount').textContent = notes.length ? open + ' open' : '';
+  $('clearDone').className = notes.length - open > 0 ? '' : 'hidden';
+}
+function addNote() {
+  var input = $('noteinput'), t = input.value.replace(/^\s+|\s+$/g, '');
+  if (!t) { input.blur(); return; }
+  notes.unshift({ text: t, done: false });
+  save('dash.notes', notes); input.value = ''; renderNotes();
+}
+$('noteaddbtn').addEventListener('click', addNote);
+$('noteinput').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); addNote(); this.blur(); } });
+$('notelist').addEventListener('click', function (e) {
+  var li = e.target; while (li && li.tagName !== 'LI') li = li.parentNode;
+  if (!li) return;
+  var i = +li.getAttribute('data-i');
+  if (e.target.className === 'del') notes.splice(i, 1); else notes[i].done = !notes[i].done;
+  save('dash.notes', notes); renderNotes();
+});
+$('clearDone').addEventListener('click', function () {
+  notes = notes.filter(function (n) { return !n.done; });
+  save('dash.notes', notes); renderNotes();
+});
+
+/* ---------- Board ---------- */
+var canvas = $('canvas'), ctx = canvas.getContext('2d');
+var penColor = '#f4f7f2', erasing = false, drawing = false, lastPt = null;
+function sizeCanvas() {
+  var wrap = $('canvaswrap'), dpr = window.devicePixelRatio || 1;
+  var w = Math.round(wrap.clientWidth * dpr), h = Math.round(wrap.clientHeight * dpr);
+  if (!w || !h) return;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  ctx.clearRect(0, 0, w, h);
+  var saved = load('dash.board', null);
+  if (saved) { var img = new Image(); img.onload = function () { ctx.drawImage(img, 0, 0, w, h); }; img.src = saved; }
+}
+function ptOf(e) {
+  var r = canvas.getBoundingClientRect(), dpr = canvas.width / r.width;
+  return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr, s: dpr };
+}
+function stroke(a, b) {
+  ctx.save();
+  ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+  ctx.strokeStyle = penColor; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = (erasing ? 26 : 3.5) * a.s;
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + 0.01, b.y); ctx.stroke();
+  ctx.restore();
+}
+canvas.addEventListener('pointerdown', function (e) { drawing = true; lastPt = ptOf(e); stroke(lastPt, lastPt); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+canvas.addEventListener('pointermove', function (e) { if (!drawing) return; var p = ptOf(e); stroke(lastPt, p); lastPt = p; e.preventDefault(); });
+function endStroke() { if (!drawing) return; drawing = false; save('dash.board', canvas.toDataURL('image/png')); }
+canvas.addEventListener('pointerup', endStroke);
+canvas.addEventListener('pointercancel', endStroke);
+canvas.addEventListener('pointerleave', endStroke);
+(function () {
+  var sw = document.querySelectorAll('.swatch');
+  for (var i = 0; i < sw.length; i++) sw[i].addEventListener('click', function () {
+    for (var j = 0; j < sw.length; j++) sw[j].className = 'swatch';
+    this.className = 'swatch active'; penColor = this.getAttribute('data-color');
+    erasing = false; $('eraser').className = 'toolbtn';
+  });
+})();
+$('eraser').addEventListener('click', function () { erasing = !erasing; this.className = 'toolbtn' + (erasing ? ' active' : ''); });
+var clearTimer = null;
+$('clearBoard').addEventListener('click', function () {
+  var btn = this;
+  if (btn.className.indexOf('armed') === -1) {
+    btn.className = 'toolbtn armed'; btn.textContent = 'Tap again';
+    clearTimer = setTimeout(function () { btn.className = 'toolbtn'; btn.textContent = 'Clear'; }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer); btn.className = 'toolbtn'; btn.textContent = 'Clear';
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  try { localStorage.removeItem('dash.board'); } catch (e) {}
+});
+window.addEventListener('resize', function () { if (currentTab === 'board') sizeCanvas(); });
+
 /* ---------- Start ---------- */
 loadBackground();
 tick();
 setInterval(tick, 1000);
+showTab(load('dash.tab', 'cal'));
 loadWeather();
 setInterval(loadWeather, 15 * 60 * 1000);
 // Full refresh every 6 hours to pick up any edits and recover from hiccups
