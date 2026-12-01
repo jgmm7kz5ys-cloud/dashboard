@@ -187,7 +187,8 @@
   }
   #notefoot { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.6rem 0; font-size: 0.75rem; color: var(--text-faint); }
   #clearDone { font: inherit; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: none; border: 0; cursor: pointer; }
-  #noteempty { color: var(--text-faint); font-size: 0.95rem; font-weight: 300; padding: 1.2rem 0.6rem; }
+  #noteempty { flex: 1; color: var(--text-faint); font-size: 0.95rem; font-weight: 300; padding: 1.2rem 0.6rem; }
+  #notelist:empty { display: none; }
 
   /* ---------- Board ---------- */
   #board { -webkit-box-flex: 1; flex: 1; display: flex; flex-direction: column; min-height: 0; }
